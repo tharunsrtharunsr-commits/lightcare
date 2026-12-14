@@ -1,0 +1,10 @@
+node_modules/
+dist/
+storage/private/*
+!storage/private/.gitkeep
+storage/backups/*
+!storage/backups/.gitkeep
+storage/pglite/
+.env
+*.log
+.DS_Store

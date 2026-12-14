@@ -1,0 +1,8 @@
+packages:
+  - 'backend'
+  - 'frontend'
+
+allowBuilds:
+  esbuild: true
+  '@tailwindcss/oxide': true
+  '@scarf/scarf': false
