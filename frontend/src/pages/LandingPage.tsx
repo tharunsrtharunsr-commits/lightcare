@@ -11,7 +11,6 @@ import {
   CalendarCheck,
   ChevronLeft,
   ChevronRight,
-  ChevronsDown,
   Ear,
   Eye,
   FileText,
@@ -282,137 +281,227 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="bg-white text-[#111827]">
-      {/* 1. SYNORA-INSPIRED SEAMLESS HERO CANVAS */}
-      <section className="synora-hero-canvas relative overflow-hidden">
-        {/* Blended Right-Side Physician Photography */}
+      {/* 1. RURAL CLINIC CONSULTATION HERO (Exact MediLite Background Scene + Editorial Solvane Typography) */}
+      <section className="relative overflow-hidden bg-[#C7C4BC] text-[#151513]">
+        {/* Background Photo: Quiet Indian clinic doctor consulting rural patient */}
         {!liteMode && (
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] md:block lg:w-[58%]"
-            aria-hidden="true"
-          >
-            <img
-              src="/assets/doctor-kavitha.webp"
-              alt="LightCare verified physician"
-              className="hero-portrait-fade h-full w-full object-cover object-top"
-            />
-          </div>
+          <img
+            src="/assets/hero-rural-consult.jpg"
+            alt="Doctor consulting patient in rural clinic"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] md:object-center"
+          />
         )}
 
-        {/* Left subtle wash for high-contrast white headline legibility */}
+        {/* Airy daylight wash on left for crisp headline legibility & gentle lower gradient over desk */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#6C888F]/55 via-[#8CA4AC]/20 to-transparent md:w-2/3"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#DDDAD3]/82 via-[#D4D1C9]/35 to-black/15"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-between px-4 pt-12 pb-10 sm:px-6 md:min-h-[600px] lg:px-8 lg:pt-16 lg:pb-12">
-          {/* Top / Center Grid: Left Headline+CTAs | Right Minimalist Stats */}
-          <div className="grid items-start gap-10 md:grid-cols-12">
-            <div className="space-y-5 md:col-span-7 lg:col-span-6">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-white/90 uppercase">
-                DIGITAL HEALTHCARE PLATFORM
-              </p>
+        {/* Giant Translucent Watermark across lower clinic room behind desk */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-16 hidden select-none text-center font-display-tight text-[13vw] leading-none font-bold tracking-[0.06em] text-white/30 uppercase lg:block"
+          aria-hidden="true"
+        >
+          LIGHTCARE
+        </div>
 
-              <h1 className="text-4xl font-semibold tracking-tight text-white drop-shadow-xs sm:text-5xl lg:text-[3.4rem] lg:leading-[1.04]">
-                QUALITY HEALTHCARE,
-                <span className="mt-1 flex flex-wrap items-center gap-3">
-                  {!liteMode && (
-                    <img
-                      src="/assets/facility-hospital.jpg"
-                      alt="Patient care"
-                      className="inline-block h-10 w-16 rounded-lg border border-white/50 object-cover shadow-sm sm:h-12 sm:w-20"
-                    />
-                  )}
-                  <span>CLOSER TO YOU.</span>
+        <div className="relative mx-auto flex min-h-[580px] max-w-7xl flex-col justify-between px-4 pt-10 pb-8 sm:px-6 md:min-h-[650px] lg:px-8 lg:pt-14 lg:pb-10">
+          {/* Upper Hero Split: Left Editorial Headline | Right Glass Consultation & Emergency Cards */}
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <div
+                style={{ animationDelay: '60ms' }}
+                className="lc-fade-up inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#151513]/80"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#151513]" />
+                <span>TELEMEDICINE FOR RURAL INDIA & MANGALURU</span>
+              </div>
+
+              <h1
+                aria-label="Care that reaches, every village, on any network"
+                className="font-display-tight text-4xl leading-[1.03] font-semibold tracking-[-0.03em] text-[#141412] sm:text-5xl lg:text-[4.25rem] lg:leading-[1.02]"
+              >
+                <span className="block">
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '120ms' }} className="lc-word-inner">
+                      Care
+                    </span>
+                  </span>{' '}
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '200ms' }} className="lc-word-inner">
+                      that
+                    </span>
+                  </span>{' '}
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '280ms' }} className="lc-word-inner">
+                      reaches,
+                    </span>
+                  </span>
+                </span>
+                <span className="mt-1 block">
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '360ms' }} className="lc-word-inner">
+                      every
+                    </span>
+                  </span>{' '}
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '440ms' }} className="lc-word-inner">
+                      village,
+                    </span>
+                  </span>
+                </span>
+                <span className="mt-1 block">
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '520ms' }} className="lc-word-inner">
+                      on
+                    </span>
+                  </span>{' '}
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '590ms' }} className="lc-word-inner">
+                      any
+                    </span>
+                  </span>{' '}
+                  <span className="lc-word-mask">
+                    <span style={{ animationDelay: '660ms' }} className="lc-word-inner">
+                      network
+                    </span>
+                  </span>
                 </span>
               </h1>
 
-              {/* Primary Black Pill + Secondary White Pill */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <p
+                style={{ animationDelay: '280ms' }}
+                className="lc-fade-up flex flex-wrap items-center gap-2 text-xs font-medium text-[#141412]/80 sm:text-sm"
+              >
+                <span className="text-[#c14f09]">★★★★★</span>
+                <span>Works on 2G/3G · Audio-first & Compressed Reports (&lt; 150 KB)</span>
+              </p>
+
+              {/* Pill Buttons matching MediLite Reference + Crisp Contrast */}
+              <div style={{ animationDelay: '360ms' }} className="lc-fade-up flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   to="/doctors"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0A0D12] px-6 py-3 text-[11px] font-bold tracking-[0.06em] text-white uppercase shadow-md transition hover:bg-slate-800"
+                  className="inline-flex h-12 items-center gap-3 rounded-full bg-[#141412] pr-2 pl-6 text-sm font-semibold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-black"
                 >
-                  <Calendar className="h-3.5 w-3.5" />
-                  <span>BOOK AN APPOINTMENT</span>
+                  <span>Book a consult</span>
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#141412]">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
                 </Link>
+
                 <Link
-                  to="/doctors"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 py-3 text-[11px] font-bold tracking-[0.06em] text-[#0A0D12] uppercase shadow-sm transition hover:bg-slate-100"
+                  to="/register/doctor"
+                  className="inline-flex h-12 items-center rounded-full border border-black/25 bg-white/50 px-6 text-sm font-semibold text-[#141412] backdrop-blur-md transition hover:bg-white/80"
                 >
-                  <Search className="h-3.5 w-3.5" />
-                  <span>FIND A DOCTOR</span>
+                  Join as doctor
                 </Link>
               </div>
             </div>
 
-            {/* Right Edge: Clean Borderless Real Stats Stack */}
-            <div className="flex flex-row flex-wrap justify-between gap-6 md:col-span-5 md:flex-col md:items-end md:gap-5 md:text-right lg:col-span-6">
-              {!statsLoading && stats && (
-                <>
-                  <div>
-                    <p className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                      {stats.verifiedDoctors + (stats.publicSpecialistsCount ?? 0)}+
-                    </p>
-                    <p className="text-[11px] font-medium text-white/85">Mangaluru Specialists</p>
+            {/* Right Pane: Floating Translucent Frosted Glass Cards over Consultation Room */}
+            <div style={{ animationDelay: '420ms' }} className="lc-fade-up space-y-3 lg:col-span-5 lg:pt-6">
+              <Link
+                to="/patient/dashboard?tab=chat"
+                className="flex items-center justify-between gap-4 rounded-2xl border border-white/60 bg-white/75 p-4 text-[#141412] shadow-sm backdrop-blur-md transition hover:bg-white/90"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#1C1917]">
+                    <span className="h-3 w-3 rounded-full bg-[#f1b98a]" />
                   </div>
                   <div>
-                    <p className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                      {stats.specializationsCount}
+                    <p className="text-[10px] font-bold tracking-[0.14em] text-slate-500 uppercase">
+                      CONSULTATIONS
                     </p>
-                    <p className="text-[11px] font-medium text-white/85">Medical Specialities</p>
+                    <p className="mt-0.5 text-sm font-bold text-[#141412]">Chat in kilobytes.</p>
+                    <p className="text-[11px] text-slate-600">Booked member chat & X-ray sharing</p>
                   </div>
-                  <div>
-                    <p className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                      {(stats.officialHospitalsCount ?? 0) + stats.verifiedHospitals}
-                    </p>
-                    <p className="text-[11px] font-medium text-white/85">Mangaluru Hospitals</p>
-                  </div>
-                  <div>
-                    <p className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                      {stats.averageRating ? `${stats.averageRating}/5` : '2G/3G'}
-                    </p>
-                    <p className="text-[11px] font-medium text-white/85">
-                      {stats.averageRating ? 'Verified Patient Rating' : 'Low-Bandwidth Ready'}
-                    </p>
-                  </div>
-                </>
-              )}
+                </div>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-black/10 bg-white text-[#141412]">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+
+              {/* Emergency Quick-Dial 3-Tile Row */}
+              <div className="grid grid-cols-3 gap-2.5">
+                {[
+                  { num: '112', label: 'Emergency', href: 'tel:112', tone: 'text-red-600' },
+                  { num: '108', label: 'Ambulance', href: 'tel:108', tone: 'text-[#c14f09]' },
+                  { num: '102', label: 'Maternal', href: 'tel:102', tone: 'text-[#0F4C81]' },
+                ].map((em) => (
+                  <a
+                    key={em.num}
+                    href={em.href}
+                    className="rounded-xl border border-white/60 bg-white/78 px-3 py-3 text-center shadow-2xs backdrop-blur-md transition hover:bg-white"
+                  >
+                    <p className={`font-display-tight text-xl font-bold ${em.tone}`}>{em.num}</p>
+                    <p className="mt-0.5 text-[11px] font-semibold text-slate-700">{em.label}</p>
+                  </a>
+                ))}
+              </div>
+
+              {/* Compact Compressed Reports Shortcut */}
+              <Link
+                to="/records"
+                className="flex items-center justify-between gap-3 rounded-xl border border-white/55 bg-white/70 p-3 text-[#141412] backdrop-blur-md transition hover:bg-white/90"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="rounded-lg bg-[#141412] px-2.5 py-1.5 text-[11px] font-bold text-[#f1b98a]">
+                    &lt;150KB
+                  </span>
+                  <p className="text-xs leading-snug font-semibold text-[#141412]">
+                    From villages to longer lives.
+                    <span className="block font-normal text-slate-600">Upload compressed X-rays & reports</span>
+                  </p>
+                </div>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-black/10 bg-white">
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
             </div>
           </div>
 
-          {/* Mobile Doctor Portrait preview */}
-          {!liteMode && (
-            <div className="my-6 overflow-hidden rounded-2xl border border-white/40 bg-white/30 md:hidden">
-              <img
-                src="/assets/doctor-kavitha.webp"
-                alt="Verified LightCare physician"
-                className="h-64 w-full object-cover object-top"
-              />
+          {/* Lower Stats Bar sitting cleanly over bottom edge */}
+          <div
+            style={{ animationDelay: '520ms' }}
+            className="lc-fade-up mt-12 grid items-center gap-4 rounded-2xl border border-white/25 bg-black/45 px-5 py-4 text-white backdrop-blur-md lg:grid-cols-12"
+          >
+            <div className="grid grid-cols-3 gap-4 lg:col-span-7">
+              <div>
+                <p className="font-display-tight text-2xl font-semibold text-[#f1b98a] sm:text-3xl">
+                  {!statsLoading && stats ? `${stats.verifiedDoctors + (stats.publicSpecialistsCount ?? 0)}+` : '30+'}
+                </p>
+                <p className="text-[11px] font-medium text-white/80">Mangaluru Specialists</p>
+              </div>
+              <div className="border-l border-white/20 pl-4">
+                <p className="font-display-tight text-2xl font-semibold text-white sm:text-3xl">
+                  {!statsLoading && stats ? stats.specializationsCount : '10'}
+                </p>
+                <p className="text-[11px] font-medium text-white/80">Departments</p>
+              </div>
+              <div className="border-l border-white/20 pl-4">
+                <p className="font-display-tight text-2xl font-semibold text-white sm:text-3xl">
+                  {!statsLoading && stats ? (stats.officialHospitalsCount ?? 0) + stats.verifiedHospitals : '10'}
+                </p>
+                <p className="text-[11px] font-medium text-white/80">Hospitals Nearby</p>
+              </div>
             </div>
-          )}
 
-          {/* Hero Bottom Row: Supporting Copy Left + Scroll Pill Right */}
-          <div className="mt-10 flex flex-wrap items-end justify-between gap-4 pt-4">
-            <p className="max-w-md text-xs leading-relaxed text-white/90 sm:text-[13px]">
-              Connect with verified doctors, access medical services and receive healthcare support from wherever you are — engineered for Mangaluru and rural 2G/3G networks.
-            </p>
-
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-white/20 lg:pt-0 lg:pl-5">
+              <p className="text-xs text-white/85">
+                Booked members, portal chat, health records & compressed reports.
+              </p>
               <Link
                 to="/hospitals"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/20 px-4 py-2 text-[11px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/30"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#141412] transition hover:bg-[#f6ece2]"
               >
                 <MapPin className="h-3.5 w-3.5" />
                 <span>Nearby Hospitals</span>
               </Link>
-              <button
-                type="button"
-                onClick={() => document.getElementById('facilities')?.scrollIntoView({ behavior: 'smooth' })}
-                aria-label="Scroll to facilities"
-                className="inline-flex h-9 w-16 cursor-pointer items-center justify-center rounded-full border border-white/60 bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
-              >
-                <ChevronsDown className="h-4 w-4" />
-              </button>
             </div>
           </div>
         </div>

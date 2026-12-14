@@ -22,6 +22,8 @@ export const Navbar: React.FC = () => {
 
   const pendingCount = offlineRequests.filter((r) => r.status === 'pending').length;
   const isHome = location.pathname === '/';
+  const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
   const dashboardPath =
     user?.role === 'doctor'
@@ -62,18 +64,22 @@ export const Navbar: React.FC = () => {
     <header
       className={`sticky top-0 z-40 border-b transition ${
         isHome
-          ? 'border-white/30 bg-[#CED5D9]/75 backdrop-blur-xl'
-          : 'border-slate-200/80 bg-white/95 backdrop-blur-xl'
+          ? 'border-black/10 bg-[#D7D4CD]/85 text-[#141412] backdrop-blur-xl'
+          : 'border-slate-200/80 bg-white/95 text-[#0A0D12] backdrop-blur-xl'
       }`}
     >
       {/* Ultra-slim Network & 2G Lite Strip */}
-      <div className="border-b border-black/5 bg-black/[0.03] px-4 py-1 text-[11px] text-slate-700">
+      <div
+        className={`border-b px-4 py-1 text-[11px] ${
+          isHome ? 'border-black/10 bg-black/[0.04] text-[#141412]/80' : 'border-black/5 bg-black/[0.03] text-slate-700'
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-medium">
               {isOnline ? (
                 <>
-                  <Wifi className="h-3 w-3 text-emerald-700" />
+                  <Wifi className={`h-3 w-3 ${isHome ? 'text-emerald-700' : 'text-emerald-700'}`} />
                   <span>Connected</span>
                 </>
               ) : (
@@ -91,14 +97,16 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-slate-600 sm:inline">Mangaluru & Rural Dakshina Kannada</span>
+            <span className={`hidden sm:inline ${isHome ? 'text-[#141412]/75' : 'text-slate-600'}`}>
+              Local time {nowStr} • {dateStr}
+            </span>
             <button
               type="button"
               onClick={() => setLiteMode(!liteMode)}
               className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
                 liteMode
                   ? 'bg-[#0D9488] text-white'
-                  : 'border border-slate-300/80 bg-white/80 text-slate-700 hover:bg-white'
+                  : 'border border-black/15 bg-white/75 text-[#141412] hover:bg-white'
               }`}
               aria-pressed={liteMode}
               title="Toggle 2G/3G Low-Data Lite Mode"
@@ -112,36 +120,64 @@ export const Navbar: React.FC = () => {
 
       {/* Main Clean Editorial Navigation */}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="text-base font-extrabold tracking-[0.14em] text-[#0A0D12] uppercase">
-          LIGHTCARE
+        <Link
+          to="/"
+          className="font-display-tight inline-flex items-center gap-2 text-lg font-semibold tracking-[-0.01em] text-[#141412]"
+          aria-label="LightCare home"
+        >
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 34 34"
+            fill="none"
+            className="shrink-0"
+            aria-hidden="true"
+          >
+            <circle cx="17" cy="17" r="15" stroke="#141412" strokeWidth="2" />
+            <path d="M5 17c4.2-5.5 8.5-5.5 12 0s7.8 5.5 12 0" stroke="#141412" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="17" cy="9" r="2.8" fill="#d97736" />
+          </svg>
+          <span>LightCare</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
+        <nav
+          className="hidden items-center gap-6 lg:flex"
+          aria-label="Primary Navigation"
+        >
           {navLinks.map((item) => (
             <button
               key={item.label}
               type="button"
               onClick={() => handleAnchorOrRoute(item.to)}
-              className="cursor-pointer text-[13px] font-medium text-[#1F2937] transition hover:text-[#0A0D12]"
+              className="cursor-pointer text-[13px] font-medium text-[#141412]/80 transition hover:text-[#141412]"
             >
               {item.label}
             </button>
           ))}
+          <a
+            href="tel:112"
+            className="text-[13px] font-semibold text-red-600 transition hover:text-red-700"
+          >
+            Emergency
+          </a>
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <span className="hidden rounded-full border border-black/10 bg-white/55 px-3 py-1.5 text-[11px] font-medium text-[#141412]/80 xl:inline-block">
+            {nowStr} • {dateStr}
+          </span>
           {user ? (
             <>
               <Link
                 to="/notifications"
-                className="rounded-full p-2 text-slate-700 transition hover:bg-white/60"
+                className="rounded-full p-2 text-[#141412] transition hover:bg-white/60"
                 aria-label="Notifications"
               >
                 <Bell className="h-4 w-4" />
               </Link>
               <Link
                 to={dashboardPath}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#0A0D12] shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#0A0D12] shadow-2xs"
               >
                 <Shield className="h-3.5 w-3.5 text-[#0D9488]" />
                 <span>{user.fullName.split(' ')[0]}</span>
@@ -152,7 +188,7 @@ export const Navbar: React.FC = () => {
                   logout();
                   navigate('/');
                 }}
-                className="cursor-pointer rounded-full p-2 text-slate-600 hover:bg-red-50 hover:text-red-600"
+                className="cursor-pointer rounded-full p-2 text-slate-700 hover:bg-red-50 hover:text-red-600"
                 aria-label="Logout"
                 title="Logout"
               >
@@ -162,14 +198,14 @@ export const Navbar: React.FC = () => {
           ) : (
             <Link
               to="/login"
-              className="px-2 py-1.5 text-[13px] font-medium text-[#1F2937] transition hover:text-[#0A0D12]"
+              className="rounded-full border border-black/15 bg-white/50 px-4 py-1.5 text-[12px] font-semibold text-[#141412] transition hover:bg-white"
             >
-              Login
+              SIGN IN
             </Link>
           )}
           <Link
             to="/doctors"
-            className="rounded-full bg-[#0A0D12] px-5 py-2.5 text-[11px] font-bold tracking-[0.06em] text-white uppercase shadow-sm transition hover:bg-slate-800"
+            className="rounded-full bg-[#141412] px-5 py-2.5 text-[11px] font-bold tracking-[0.06em] text-white uppercase shadow-sm transition hover:bg-black"
           >
             BOOK APPOINTMENT
           </Link>
@@ -179,7 +215,7 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-300/60 bg-white/80 text-[#0A0D12] lg:hidden"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-black/15 bg-white/65 text-[#141412] lg:hidden"
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

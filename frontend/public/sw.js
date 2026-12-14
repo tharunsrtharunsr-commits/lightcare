@@ -1,7 +1,7 @@
 // LightCare Service Worker — Caches ONLY public non-sensitive app shell assets.
 // STRICT SECURITY RULE: Never cache /api/* responses, medical records, prescriptions, or auth tokens.
 
-const CACHE_NAME = 'lightcare-shell-v7';
+const CACHE_NAME = 'lightcare-shell-v9';
 const STATIC_ASSETS = ['/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -69,9 +69,12 @@ describe('LightCare Frontend Landing & Navigation', () => {
 
     render(<App />);
 
-    expect(screen.getByText(/QUALITY HEALTHCARE,/i)).toBeInTheDocument();
-    expect(screen.getByText(/CLOSER TO YOU\./i)).toBeInTheDocument();
-    expect(screen.getByText('DIGITAL HEALTHCARE PLATFORM')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Care that reaches, every village, on any network/i)).toBeInTheDocument();
+    expect(screen.getByText('TELEMEDICINE FOR RURAL INDIA & MANGALURU')).toBeInTheDocument();
+    expect(screen.getByText('Chat in kilobytes.')).toBeInTheDocument();
+    expect(screen.getAllByText('112').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('108').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('102').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/Everything you need for better healthcare/i)).toBeInTheDocument();
     expect(screen.getByText(/Healthcare that works even with weak internet/i)).toBeInTheDocument();
     expect(await screen.findByText('Dr. Arun S.')).toBeInTheDocument();

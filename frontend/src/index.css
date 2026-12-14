@@ -8,7 +8,16 @@
     --lc-teal: #0D9488;
     --lc-cta: #0A0D12;
     --lc-surface: #F8FAFC;
-    --lc-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --lc-stage: #150a05;
+    --lc-glow: #3a1a0c;
+    --lc-cream: #f6ece2;
+    --lc-cream-ink: #1d110a;
+    --lc-apricot: #f1b98a;
+    --lc-ember-ink: #fbeee3;
+    --lc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --lc-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    --lc-font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --lc-font-display: "Inter Tight", "Inter", system-ui, sans-serif;
   }
 
   html {
@@ -23,7 +32,81 @@
   }
 }
 
-/* Synora-style misty pastel blue/teal/warm-blush hero wash */
+/* Dark-ember editorial rural hero inspired by Solvane palette + MediLite layout */
+.solvane-hero-stage {
+  background:
+    radial-gradient(ellipse 62% 58% at 78% 42%, rgba(193, 79, 9, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 48% at 20% 24%, rgba(58, 26, 12, 0.9) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 55% at 62% 92%, rgba(145, 58, 12, 0.34) 0%, transparent 66%),
+    linear-gradient(138deg, #150a05 0%, #241008 48%, #150a05 100%);
+}
+
+.font-display-tight {
+  font-family: var(--lc-font-display);
+}
+
+@keyframes lcWordRise {
+  from {
+    transform: translateY(112%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lcFadeUp {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lcRuleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lc-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.lc-word-inner {
+  display: inline-block;
+  animation: lcWordRise 0.7s var(--lc-ease) both;
+}
+
+.lc-fade-up {
+  animation: lcFadeUp 0.8s var(--lc-ease) both;
+}
+
+.lc-rule-draw {
+  transform-origin: left center;
+  animation: lcRuleDraw 0.9s var(--lc-ease-io) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-word-inner,
+  .lc-fade-up,
+  .lc-rule-draw {
+    animation: none !important;
+  }
+}
+
+/* Legacy seamless canvas & gradient helpers */
 .synora-hero-canvas {
   background:
     radial-gradient(ellipse 55% 65% at 12% 28%, rgba(125, 165, 173, 0.72) 0%, transparent 65%),
